@@ -2,6 +2,8 @@ package com.nayan.craft;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class StringCalculatorTest {
 
@@ -40,5 +42,22 @@ class StringCalculatorTest {
     @Test
     void supportsMultiCharCustomDelimiter() {
         assertEquals(6, calculator.add("//[***]\n1***2***3"));
+    }
+
+    @Test
+    void throwsExceptionForSingleNegativeNumber() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> calculator.add("-1,2"));
+        assertTrue(exception.getMessage().contains("-1"));
+    }
+
+    @Test
+    void throwsExceptionListingAllNegativeNumbers() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> calculator.add("1,-2,3,-5"));
+        assertTrue(exception.getMessage().contains("-2"));
+        assertTrue(exception.getMessage().contains("-5"));
     }
 }
