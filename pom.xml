@@ -41,6 +41,7 @@
                 <artifactId>spotless-maven-plugin</artifactId>
                 <version>2.44.4</version>
                 <configuration>
+                    <lineEndings>UNIX</lineEndings>
                     <java>
                         <removeUnusedImports/>
                         <trimTrailingWhitespace/>
