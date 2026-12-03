@@ -1,4 +1,5 @@
-# Keep shell scripts using LF so Linux CI runners (GitHub Actions) execute ./mvnw cleanly
+# Keep shell scripts and Java sources using LF so Windows and Linux CI agree
 mvnw text eol=lf
 *.sh text eol=lf
+*.java text eol=lf
 mvnw.cmd text eol=crlf
