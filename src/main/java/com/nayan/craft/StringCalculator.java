@@ -7,6 +7,7 @@ import java.util.regex.Pattern;
 public class StringCalculator {
 
     private static final String DEFAULT_DELIMITERS = "[,\n]";
+    private static final int MAX_ALLOWED_NUMBER = 1000;
 
     public int add(String numbers) {
         if (numbers.isEmpty()) {
@@ -18,7 +19,7 @@ public class StringCalculator {
             int value = Integer.parseInt(token);
             if (value < 0) {
                 negatives.add(String.valueOf(value));
-            } else {
+            } else if (value <= MAX_ALLOWED_NUMBER) {
                 sum += value;
             }
         }
