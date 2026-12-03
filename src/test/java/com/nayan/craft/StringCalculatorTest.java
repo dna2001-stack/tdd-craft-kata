@@ -60,4 +60,14 @@ class StringCalculatorTest {
         assertTrue(exception.getMessage().contains("-2"));
         assertTrue(exception.getMessage().contains("-5"));
     }
+
+    @Test
+    void ignoresNumbersGreaterThanOneThousand() {
+        assertEquals(2, calculator.add("2,1001"));
+    }
+
+    @Test
+    void includesOneThousandExactly() {
+        assertEquals(1002, calculator.add("2,1000"));
+    }
 }
