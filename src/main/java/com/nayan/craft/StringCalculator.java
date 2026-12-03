@@ -1,5 +1,7 @@
 package com.nayan.craft;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 
 public class StringCalculator {
@@ -10,9 +12,19 @@ public class StringCalculator {
         if (numbers.isEmpty()) {
             return 0;
         }
+        List<String> negatives = new ArrayList<>();
         int sum = 0;
         for (String token : tokenize(numbers)) {
-            sum += Integer.parseInt(token);
+            int value = Integer.parseInt(token);
+            if (value < 0) {
+                negatives.add(String.valueOf(value));
+            } else {
+                sum += value;
+            }
+        }
+        if (!negatives.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Negatives not allowed: " + String.join(", ", negatives));
         }
         return sum;
     }
