@@ -1,6 +1,7 @@
 package com.nayan.craft;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -32,5 +33,41 @@ class ExpenseSplitterTest {
         assertEquals(0, new BigDecimal("150.00").compareTo(balances.get("Alice")));
         assertEquals(0, BigDecimal.ZERO.compareTo(balances.get("Bob")));
         assertEquals(0, new BigDecimal("-150.00").compareTo(balances.get("Charlie")));
+    }
+
+    @Test
+    void rejectsNonPositiveAmount() {
+        ExpenseSplitter splitter = new ExpenseSplitter();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> splitter.addExpense("Alice", BigDecimal.ZERO, List.of("Alice", "Bob")));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> splitter.addExpense("Alice", new BigDecimal("-10"), List.of("Alice", "Bob")));
+    }
+
+    @Test
+    void rejectsEmptyOrNullParticipants() {
+        ExpenseSplitter splitter = new ExpenseSplitter();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> splitter.addExpense("Alice", new BigDecimal("100"), List.of()));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> splitter.addExpense("Alice", new BigDecimal("100"), null));
+    }
+
+    @Test
+    void rejectsBlankOrUnknownPayer() {
+        ExpenseSplitter splitter = new ExpenseSplitter();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> splitter.addExpense("  ", new BigDecimal("100"), List.of("Alice", "Bob")));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> splitter.addExpense("Dave", new BigDecimal("100"), List.of("Alice", "Bob")));
     }
 }
