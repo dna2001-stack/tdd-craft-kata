@@ -70,4 +70,9 @@ class StringCalculatorTest {
     void includesOneThousandExactly() {
         assertEquals(1002, calculator.add("2,1000"));
     }
+
+    @Test
+    void allowsZeroAsNonNegativeNumber() {
+        assertEquals(5, calculator.add("0,5"));
+    }
 }
