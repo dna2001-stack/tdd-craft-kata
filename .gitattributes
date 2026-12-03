@@ -1,0 +1,4 @@
+# Keep shell scripts using LF so Linux CI runners (GitHub Actions) execute ./mvnw cleanly
+mvnw text eol=lf
+*.sh text eol=lf
+mvnw.cmd text eol=crlf

@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,5 +21,11 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run unit tests
-        run: mvn -B test
+      - name: Grant execute permission for Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Check formatting and run tests with JaCoCo coverage
+        run: ./mvnw -B verify
+
+      - name: Run PITest mutation coverage
+        run: ./mvnw -B pitest:mutationCoverage
